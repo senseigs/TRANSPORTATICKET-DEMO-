@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TICKET TRANSPORTA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Courier New", monospace;
+            background: #f0f0f0;
+            padding: 20px;
+            color: #000;
+        }
+        
+        .document-container {
+            width: 21.59cm; /* Tamaño carta */
+            min-height: 27.94cm;
+            margin: 0 auto;
+            background: white;
+            padding: 1.5cm;
+            position: relative;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-section {
+            position: relative;
+            margin-bottom: 1.5cm;
+        }
+        
+        /* Añadido para salto de página en impresión */
+        @media print {
+            .form-section:not(:last-child) {
+                page-break-after: always;
+                margin-bottom: 0;
+            }
+        }
+        
+      
+        
+       
+        
+        .logo-container img {
+            max-width: 100px;
+            max-height: 100px;
+            object-fit: contain;
+        }
+        
+        .header {
+            position: relative;
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 8px;
+        }
+        
+        .header h1 {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .field-row {
+            display: flex;
+            margin-bottom: 8px;
+        }
+        
+        .field {
+            position: relative;
+            margin-right: 15px;
+        }
+        
+        .field-label {
+            font-size: 11px;
+            margin-bottom: 3px;
+            white-space: nowrap;
+        }
+        
+        .field-input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #000;
+            outline: none;
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+            padding: 2px 0;
+            background: transparent;
+        }
+        
+        .field-50 {
+            width: 48%;
+        }
+        
+        .field-33 {
+            width: 32%;
+        }
+        
+        .field-66 {
+            width: 65%;
+        }
+        
+        .field-100 {
+            width: 100%;
+        }
+        
+        .signature-area {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+        
+        .signature-box {
+            width: 48%;
+        }
+        
+        .signature-line {
+            border-bottom: 1px solid #000;
+            min-height: 20px;
+            margin-top: 5px;
+        }
+        
+        .note {
+            font-size: 10px;
+            margin-top: 5px;
+            line-height: 1.2;
+            font-style: italic;
+        }
+        
+        .two-columns {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .column {
+            width: 48%;
+        }
+        
+        .date-field {
+            display: flex;
+            width: 150px;
+        }
+        
+        .date-part {
+            width: 30px;
+            margin-right: 5px;
+        }
+        
+        .divider {
+            height: 1px;
+            background: #000;
+            margin: 10px 0;
+        }
+        
+        .medical-pass {
+            background: #f9f9f9;
+            padding: 10px;
+            border: 1px solid #000;
+            margin-top: 10px;
+        }
+        
+        .print-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #c00;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-family: "Courier New", monospace;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .document-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 1.5cm;
+            }
+            
+            .print-button {
+                display: none;
+            }
+            
+            .no-print {
+                display: none;
+            }
+            
+            .logo-container {
+                border: none !important;
+                background: transparent !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="document-container">
+        <!-- VOLANTE DE ADMISIÓN -->
+        <div class="form-section">
+            <div class="logo-container">
+                <img src="https://huggingface.co/datasets/darkred06/TRANSPORTAIMAGES/resolve/main/LOGO%20TRANSPORTA.png?download=true" alt="Logo">
+                <!-- 
+                INSTRUCCIONES PARA INSERTAR TU LOGO:
+                1. Elimina la clase "placeholder"
+                2. Reemplaza este contenido con tu imagen:
+                <img src="TU_URL_DEL_LOGO_AQUI" alt="Logo">
+                -->
+            </div>
+            
+            <div class="header">
+                <h1>VOLANTE DE ADMISIÓN</h1>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-50">
+                    <div class="field-label">Unidad</div>
+                    <input type="text" class="field-input">
+                </div>
+                <div class="field field-50">
+                    <div class="field-label">Tercero</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-50">
+                    <div class="field-label">No. de Reporte</div>
+                    <input type="text" class="field-input">
+                </div>
+                <div class="field field-50">
+                    <div class="field-label">No. de Unidad</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label">Nombre de la empresa</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label">Nombre del interesado y/o Propietario</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label">Teléfono</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label" style="font-weight: bold;">Datos del centro de reparación</div>
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-50">
+                    <div class="field-label">Nombre</div>
+                    <input type="text" class="field-input">
+                </div>
+                <div class="field field-50">
+                    <div class="field-label">Teléfono</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label">Domicilio</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label">Encargado de Taller</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label" style="font-weight: bold;">DATOS DEL VEHICULO</div>
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-50">
+                    <div class="field-label">Marca/Tipo</div>
+                    <input type="text" class="field-input">
+                </div>
+                <div class="field field-50">
+                    <div class="field-label">Placas</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-50">
+                    <div class="field-label">Modelo</div>
+                    <input type="text" class="field-input">
+                </div>
+                <div class="field field-50">
+                    <div class="field-label">Numero de Serie (VIN)</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label">Descripción de los Daños</div>
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label">Daños del siniestro</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label">Daños preexistentes</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-50">
+                    <div class="field-label">Áreas Dañadas</div>
+                    <input type="text" class="field-input">
+                </div>
+                <div class="field field-50">
+                    <div class="field-label">Áreas Dañadas (Preexistentes)</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row" style="margin-top: 20px;">
+                <div class="field">
+                    <div class="field-label">Fecha</div>
+                    <div class="date-field">
+                        <div class="date-part"><input type="text" class="field-input"></div>
+                        <div class="date-part"><input type="text" class="field-input"></div>
+                        <div class="date-part"><input type="text" class="field-input"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="signature-area">
+                <div class="signature-box">
+                    <div class="field-label">Nombre y firma del ajustador</div>
+                    <div class="signature-line"></div>
+                </div>
+                <div class="signature-box">
+                    <div class="field-label">Nombre y firma del interesado</div>
+                    <div class="signature-line"></div>
+                </div>
+            </div>
+            
+            <div class="note">
+                El ajustador solo se limita a la descripción de los daños, El ajustador no tiene la facultad de evaluar la necesidad de cambio o reparación de piezas. Este Volante tiene una validez de 8 días a partir de la fecha de expedición.
+            </div>
+        </div>
+        
+        <!-- PASE DE SERVICIO MEDICO -->
+        <div class="form-section">
+            <div class="logo-container placeholder">
+                <!-- 
+                INSTRUCCIONES PARA INSERTAR TU LOGO:
+                1. Elimina la clase "placeholder"
+                2. Reemplaza este contenido con tu imagen:
+                <img src="TU_URL_DEL_LOGO_AQUI" alt="Logo">
+                -->
+            </div>
+            
+            <div class="header">
+                <h1>PASE DE SERVICIO MEDICO</h1>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-50">
+                    <div class="field-label">Ocupante No. De Unidad</div>
+                    <input type="text" class="field-input">
+                </div>
+                <div class="field field-50">
+                    <div class="field-label">Tercero No. De Reporte</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-50">
+                    <div class="field-label">Nombre del lesionado</div>
+                    <input type="text" class="field-input">
+                </div>
+                <div class="field field-25">
+                    <div class="field-label">Teléfono</div>
+                    <input type="text" class="field-input">
+                </div>
+                <div class="field field-25">
+                    <div class="field-label">Edad</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label" style="font-weight: bold;">Hospital/Clínica</div>
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-50">
+                    <div class="field-label">Domicilio</div>
+                    <input type="text" class="field-input">
+                </div>
+                <div class="field field-50">
+                    <div class="field-label">Teléfono</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label">Descripción de lesiones</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="signature-area">
+                <div class="signature-box">
+                    <div class="field-label">Autoriza el ingreso:</div>
+                    <div class="field-label">Nombre y firma del lesionado</div>
+                    <div class="signature-line"></div>
+                </div>
+                <div class="signature-box">
+                    <div class="field-label">Fecha</div>
+                    <div class="date-field">
+                        <div class="date-part"><input type="text" class="field-input"></div>
+                        <div class="date-part"><input type="text" class="field-input"></div>
+                        <div class="date-part"><input type="text" class="field-input"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="signature-area" style="margin-top: 20px;">
+                <div class="signature-box">
+                    <div class="field-label">Nombre y firma del ajustador</div>
+                    <div class="signature-line"></div>
+                </div>
+            </div>
+            
+            <div class="medical-pass">
+                <div class="field-row">
+                    <div class="field field-33">
+                        <div class="field-label">Empresa</div>
+                        <input type="text" class="field-input">
+                    </div>
+                    <div class="field field-33">
+                        <div class="field-label">Operador</div>
+                        <input type="text" class="field-input">
+                    </div>
+                    <div class="field field-33">
+                        <div class="field-label">Ruta</div>
+                        <input type="text" class="field-input">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="note" style="text-align: center; margin-top: 10px;">
+                Validó por 24 horas
+            </div>
+        </div>
+        
+        <!-- RECIBO DE INGRESOS -->
+        <div class="form-section">
+            <div class="logo-container placeholder">
+                <!-- 
+                INSTRUCCIONES PARA INSERTAR TU LOGO:
+                1. Elimina la clase "placeholder"
+                2. Reemplaza este contenido con tu imagen:
+                <img src="TU_URL_DEL_LOGO_AQUI" alt="Logo">
+                -->
+            </div>
+            
+            <div class="header">
+                <h1>RECIBO DE INGRESOS</h1>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-50">
+                    <div class="field-label">No. De Unidad</div>
+                    <input type="text" class="field-input">
+                </div>
+                <div class="field field-50">
+                    <div class="field-label">No. De Reporte</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label">Nombre de la empresa</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label">Recibimos de</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label">Domicilio</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-50">
+                    <div class="field-label">Teléfono</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row" style="margin-top: 15px;">
+                <div class="field field-25">
+                    <div class="field-label">$</div>
+                    <input type="text" class="field-input">
+                </div>
+                <div class="field field-75">
+                    <div class="field-label">Importe con letra</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row" style="margin-top: 10px;">
+                <div class="field field-100">
+                    <div class="field-label">Concepto</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="signature-area" style="margin-top: 30px;">
+                <div class="signature-box">
+                    <div class="field-label">NOMBRE Y FIRMA DEL AJUSTADOR</div>
+                    <div class="signature-line"></div>
+                </div>
+                <div class="signature-box">
+                    <div class="field-label">NOMBRE Y FIRMA DEL TERCERO</div>
+                    <div class="signature-line"></div>
+                </div>
+            </div>
+            
+            <div class="field-row" style="margin-top: 20px;">
+                <div class="field">
+                    <div class="field-label">Fecha</div>
+                    <div class="date-field">
+                        <div class="date-part"><input type="text" class="field-input"></div>
+                        <div class="date-part"><input type="text" class="field-input"></div>
+                        <div class="date-part"><input type="text" class="field-input"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- RECIBO DE EGRESOS -->
+        <div class="form-section">
+            <div class="logo-container placeholder">
+                <!-- 
+                INSTRUCCIONES PARA INSERTAR TU LOGO:
+                1. Elimina la clase "placeholder"
+                2. Reemplaza este contenido con tu imagen:
+                <img src="TU_URL_DEL_LOGO_AQUI" alt="Logo">
+                -->
+            </div>
+            
+            <div class="header">
+                <h1>RECIBO DE EGRESOS</h1>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-50">
+                    <div class="field-label">No. De Unidad</div>
+                    <input type="text" class="field-input">
+                </div>
+                <div class="field field-50">
+                    <div class="field-label">No. De Reporte</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label">Nombre de la empresa</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label">YO:</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field field-100">
+                    <div class="field-label">Recibo del ajustador la cantidad de:</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row" style="margin-top: 15px;">
+                <div class="field field-25">
+                    <div class="field-label">$</div>
+                    <input type="text" class="field-input">
+                </div>
+                <div class="field field-75">
+                    <div class="field-label">Importe con letra</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="field-row" style="margin-top: 10px;">
+                <div class="field field-100">
+                    <div class="field-label">Por concepto de:</div>
+                    <input type="text" class="field-input">
+                </div>
+            </div>
+            
+            <div class="signature-area" style="margin-top: 30px;">
+                <div class="signature-box">
+                    <div class="field-label">NOMBRE Y FIRMA DEL AJUSTADOR</div>
+                    <div class="signature-line"></div>
+                </div>
+                <div class="signature-box">
+                    <div class="field-label">NOMBRE Y FIRMA DEL INTERESADO</div>
+                    <div class="signature-line"></div>
+                </div>
+            </div>
+            
+            <div class="field-row" style="margin-top: 20px;">
+                <div class="field">
+                    <div class="field-label">Fecha</div>
+                    <div class="date-field">
+                        <div class="date-part"><input type="text" class="field-input"></div>
+                        <div class="date-part"><input type="text" class="field-input"></div>
+                        <div class="date-part"><input type="text" class="field-input"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <button class="print-button" onclick="window.print()">EXPORTAR A PDF</button>
+    
+    <script>
+        // Al imprimir, se generará un documento idéntico al formato original
+        // con los datos rellenados
+        document.addEventListener('DOMContentLoaded', function() {
+            // Rellena automáticamente la fecha actual en todos los campos de fecha
+            const today = new Date();
+            const day = String(today.getDate()).padStart(2, '0');
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const year = today.getFullYear().toString().substr(2, 2);
+            
+            document.querySelectorAll('.date-part').forEach((el, index) => {
+                if(index % 3 === 0) el.querySelector('input').value = day;
+                if(index % 3 === 1) el.querySelector('input').value = month;
+                if(index % 3 === 2) el.querySelector('input').value = year;
+            });
+        });
+    </script>
+</body>
+</html>
